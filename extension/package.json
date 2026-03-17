@@ -1,0 +1,137 @@
+{
+  "name": "latex-ide",
+  "displayName": "LaTeX IDE",
+  "description": "LaTeX compilation, PDF preview, and AI chat for code-server",
+  "version": "0.1.0",
+  "publisher": "rayis",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:latex",
+    "onLanguage:bibtex",
+    "workspaceContains:**/*.tex"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "latex-ide-sidebar",
+          "title": "LaTeX IDE",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "latex-ide-sidebar": [
+        {
+          "type": "webview",
+          "id": "latex-ide.chatView",
+          "name": "AI Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "latex-ide.compile",
+        "title": "LaTeX IDE: Compile",
+        "icon": "$(play)"
+      },
+      {
+        "command": "latex-ide.showPdf",
+        "title": "LaTeX IDE: Show PDF Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "latex-ide.compileAndPreview",
+        "title": "LaTeX IDE: Compile and Show PDF"
+      },
+      {
+        "command": "latex-ide.stopCompilation",
+        "title": "LaTeX IDE: Stop Compilation",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "latex-ide.cleanAuxFiles",
+        "title": "LaTeX IDE: Clean Auxiliary Files"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "latex-ide.compile",
+          "when": "resourceLangId == latex",
+          "group": "navigation"
+        },
+        {
+          "command": "latex-ide.showPdf",
+          "when": "resourceLangId == latex",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LaTeX IDE",
+      "properties": {
+        "latex-ide.mainFile": {
+          "type": "string",
+          "default": "thesis.tex",
+          "description": "Main LaTeX file to compile"
+        },
+        "latex-ide.compileOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically compile when a .tex file is saved"
+        },
+        "latex-ide.compileDebounceMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "Debounce time in ms before triggering compilation after save"
+        },
+        "latex-ide.dockerImage": {
+          "type": "string",
+          "default": "ghcr.io/xu-cheng/texlive-full:latest",
+          "description": "Docker image for LaTeX compilation"
+        },
+        "latex-ide.useDocker": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use Docker for compilation (false = native latexmk)"
+        },
+        "latex-ide.claudeModel": {
+          "type": "string",
+          "default": "claude-sonnet-4-20250514",
+          "description": "Claude model to use for AI chat"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "latex-ide.compile",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "resourceLangId == latex"
+      },
+      {
+        "command": "latex-ide.showPdf",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "resourceLangId == latex"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^3.2.0"
+  }
+}

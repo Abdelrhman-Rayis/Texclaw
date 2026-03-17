@@ -1,0 +1,12 @@
+{
+  "name": "latex-ide",
+  "version": "1.0.0",
+  "description": "Overleaf-like LaTeX IDE with AI chat, built on code-server",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "start": "bash launch.sh",
+    "build-ext": "cd extension && npm install && npm run compile && npx @vscode/vsce package --no-dependencies",
+    "install-ext": "code-server --install-extension extension/latex-ide-0.1.0.vsix"
+  },
+  "private": true
+}
